@@ -1,0 +1,1274 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "WordPress — Equipo 1",
+    "owner": "Grupo 1",
+    "description": "DFD y modelado de amenazas STRIDE de la instalación documentada en el Lab 1: WordPress con Apache/PHP y MySQL en contenedores Docker Compose separados, acceso HTTP publicado como VM:8080 -> contenedor:80 y volúmenes persistentes.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "En el aula",
+        "diagramType": "STRIDE",
+        "placeholder": "DFD de la instalación real de WordPress en el aula: dos contenedores, MySQL y volúmenes persistentes.",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 700,
+              "y": 40.000000000000455
+            },
+            "size": {
+              "width": 830,
+              "height": 700
+            },
+            "attrs": {
+              "label": {
+                "text": "VM Ubuntu / host Docker"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -2,
+            "id": "b3000000-0000-4000-8000-000000000003",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "VM Ubuntu / host Docker",
+              "description": "Máquina virtual Ubuntu que publica el servicio WordPress en 0.0.0.0:8080 y aloja los contenedores y volúmenes Docker.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "f1000000-0000-4000-8000-000000000001",
+                "f2000000-0000-4000-8000-000000000002"
+              ],
+              "containedElements": [
+                "b4000000-0000-4000-8000-000000000004",
+                "p1000000-0000-4000-8000-000000000001",
+                "p3000000-0000-4000-8000-000000000003",
+                "s2000000-0000-4000-8000-000000000002",
+                "s3000000-0000-4000-8000-000000000003"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 750,
+              "y": 89.99999999999977
+            },
+            "size": {
+              "width": 720,
+              "height": 320
+            },
+            "attrs": {
+              "label": {
+                "text": "Contenedores Docker Compose (wordpress y db)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "b4000000-0000-4000-8000-000000000004",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Contenedores Docker Compose (wordpress y db)",
+              "description": "Frontera de confianza de la red interna de Docker Compose. Contiene los dos procesos de los contenedores (WordPress y MySQL). Los volúmenes persistentes están montados desde el host y quedan fuera de esta frontera de contenedores.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "f5000000-0000-4000-8000-000000000005",
+                "f1000000-0000-4000-8000-000000000001",
+                "f4000000-0000-4000-8000-000000000004",
+                "f2000000-0000-4000-8000-000000000002"
+              ],
+              "containedElements": [
+                "p1000000-0000-4000-8000-000000000001",
+                "p3000000-0000-4000-8000-000000000003"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 75,
+              "y": 45
+            },
+            "size": {
+              "width": 150,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Visitante"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a1000000-0000-4000-8000-000000000011"
+                },
+                {
+                  "group": "right",
+                  "id": "a1000000-0000-4000-8000-000000000012"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a1000000-0000-4000-8000-000000000013"
+                },
+                {
+                  "group": "left",
+                  "id": "a1000000-0000-4000-8000-000000000014"
+                }
+              ]
+            },
+            "id": "a1000000-0000-4000-8000-000000000001",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Visitante",
+              "description": "Visitante anónimo que accede desde un navegador de la red del aula.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 75,
+              "y": 410
+            },
+            "size": {
+              "width": 150,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Administrador"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a2000000-0000-4000-8000-000000000021"
+                },
+                {
+                  "group": "right",
+                  "id": "a2000000-0000-4000-8000-000000000022"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a2000000-0000-4000-8000-000000000023"
+                },
+                {
+                  "group": "left",
+                  "id": "a2000000-0000-4000-8000-000000000024"
+                }
+              ]
+            },
+            "id": "a2000000-0000-4000-8000-000000000002",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Administrador",
+              "description": "Administrador Testuser que accede desde el navegador al panel /wp-admin/.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 805,
+              "y": 205
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "WordPress (Apache + PHP)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "p1000000-0000-4000-8000-000000000011"
+                },
+                {
+                  "group": "right",
+                  "id": "p1000000-0000-4000-8000-000000000012"
+                },
+                {
+                  "group": "bottom",
+                  "id": "p1000000-0000-4000-8000-000000000013"
+                },
+                {
+                  "group": "left",
+                  "id": "p1000000-0000-4000-8000-000000000014"
+                }
+              ]
+            },
+            "id": "p1000000-0000-4000-8000-000000000001",
+            "data": {
+              "type": "tm.Process",
+              "name": "WordPress (Apache + PHP)",
+              "description": "Contenedor wordpress; WordPress 7.1.4, Apache 2.4.69 y PHP 8.3.36. Puerto publicado de la VM 8080 -> puerto 80 del contenedor. Apache maestro como root y workers como www-data, según las comprobaciones del Lab 1.\n\nEn Lab 1, /wp-login.php mostró el formulario, /xmlrpc.php respondió 405 a GET e indicó que admite POST, /wp-json/ mostró el índice REST, /wp-json/wp/v2/users devolvió un perfil público y /readme.html mostró la documentación de WordPress. La contraseña de MySQL se configuró en .env. wp-config.php lee la variable de entorno y contiene las claves y sales de autenticación.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "Apache maestro: root; procesos worker: www-data",
+              "threats": [
+                {
+                  "id": "098b92ba-f3f1-4599-b765-55c0d5d5d667",
+                  "title": "Saturación del servicio con peticiones a páginas dinámicas",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Un visitante puede ralentizar el servicio en WordPress porque las peticiones a páginas dinámicas compiten por los recursos de Apache y PHP si no se limita su frecuencia, lo que provoca que las páginas tarden en cargar o dejen de responder.",
+                  "mitigation": "Limitar la tasa de peticiones, aplicar caché al contenido público cuando proceda y vigilar el uso de los recursos del contenedor.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "5b931e24-123f-45fd-8ca6-db339f01827d",
+                  "title": "Cuenta de edición con permisos de administración",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "Un colaborador puede cambiar ajustes generales en WordPress porque el rol de administrador da acceso a toda la configuración si se le asigna a alguien que solo necesita editar, lo que provoca que pueda hacer cambios fuera de su tarea.",
+                  "mitigation": "Asignar el rol mínimo para cada tarea, usar cuentas individuales y revisar los roles tras cada alta o cambio de funciones.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "d3ca2bb1-4337-4ee3-b74b-fb44c1199c8a",
+                  "title": "Suplantación del servidor ante el administrador",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Un tercero que pueda alterar el tráfico de la red puede hacerse pasar por el servidor en el acceso al panel de WordPress porque el panel va por HTTP y el navegador no comprueba la identidad del servidor, lo que provoca que el administrador pueda entrar en una página falsa creyendo que es la suya.",
+                  "mitigation": "Publicar WordPress mediante HTTPS con un certificado de confianza para el navegador.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "ed03c066-7c1a-4df5-81bd-24fc7cef349c",
+                  "title": "Peticiones públicas sin identidad individual",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "Un operador puede negar que cambió la configuración del contenedor WordPress en la VM porque, si los cambios manuales se hacen sin un registro asociado a una cuenta individual, queda constancia de la configuración final pero no de quién la cambió, lo que provoca que el equipo no pueda atribuir el cambio al investigar una incidencia.",
+                  "mitigation": "Usar cuentas individuales para administrar la VM, versionar los cambios de compose.yaml sin incluir secretos y registrar quién aplica cada despliegue.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 1265,
+              "y": 205
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "MySQL 8.0.46 (servicio db)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "p3000000-0000-4000-8000-000000000031"
+                },
+                {
+                  "group": "right",
+                  "id": "p3000000-0000-4000-8000-000000000032"
+                },
+                {
+                  "group": "bottom",
+                  "id": "p3000000-0000-4000-8000-000000000033"
+                },
+                {
+                  "group": "left",
+                  "id": "p3000000-0000-4000-8000-000000000034"
+                }
+              ]
+            },
+            "id": "p3000000-0000-4000-8000-000000000003",
+            "data": {
+              "type": "tm.Process",
+              "name": "MySQL 8.0.46 (servicio db)",
+              "description": "Contenedor db con MySQL 8.0.46. Escucha en db:3306 dentro de la red de Compose; los puertos 3306 y 33060 no están publicados en la VM.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "Usuario mysql (UID efectivo 999, según Lab 1)",
+              "threats": [
+                {
+                  "id": "e3c4d1a2-8e08-4921-b35c-81a5f3675dc0",
+                  "title": "Contraseña de MySQL visible en los logs de arranque",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Una persona con acceso a los registros de arranque puede ver la contraseña de root en los logs de MySQL porque el contenedor muestra la contraseña generada al inicializarse, lo que provoca que una credencial de administración quede accesible a quien solo necesita consultar los registros.",
+                  "mitigation": "Al inicializar MySQL, quitar MYSQL_RANDOM_ROOT_PASSWORD y pasar la contraseña de root mediante MYSQL_ROOT_PASSWORD_FILE, con un secreto de Docker Compose accesible solo al servicio MySQL. Restringir el acceso a los logs. Si la contraseña ya salió en los registros, cambiarla en la base de datos existente y ocultarla en las copias compartidas.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 750,
+              "y": 580
+            },
+            "size": {
+              "width": 240,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Volumen WordPress\n(/var/www/html)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "s2000000-0000-4000-8000-000000000021"
+                },
+                {
+                  "group": "right",
+                  "id": "s2000000-0000-4000-8000-000000000022"
+                },
+                {
+                  "group": "bottom",
+                  "id": "s2000000-0000-4000-8000-000000000023"
+                },
+                {
+                  "group": "left",
+                  "id": "s2000000-0000-4000-8000-000000000024"
+                }
+              ]
+            },
+            "id": "s2000000-0000-4000-8000-000000000002",
+            "data": {
+              "type": "tm.Store",
+              "name": "Volumen WordPress (/var/www/html)",
+              "description": "Volumen Docker lab1-wordpress_wordpress montado en /var/www/html. Contiene núcleo de WordPress, wp-config.php, plugins, temas y wp-content/uploads.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "46f82ed0-c5e8-499f-8d80-f43b4db10e99",
+                  "title": "Cambios de configuración que sobreviven a recrear el contenedor",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Un operador puede dejar un ajuste incorrecto en el volumen de WordPress porque Docker conserva wp-config.php al recrear el contenedor, lo que provoca que WordPress siga usando ese ajuste después del redespliegue.",
+                  "mitigation": "Documentar y revisar los cambios de configuración, limitar quién puede escribir en el volumen y comparar la configuración con la esperada después de cada redespliegue.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "243f5716-1a8d-4460-92fc-b82a3ebb35ea",
+                  "title": "Exposición de claves y sales al compartir el volumen",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Una persona sin permiso para ver los secretos puede leer las claves y sales de WordPress en wp-config.php porque una copia completa del volumen incluye ese archivo, lo que provoca que queden expuestos los secretos que protegen las sesiones.",
+                  "mitigation": "Restringir el acceso a las copias completas del volumen y cifrarlas. Para soporte, compartir una copia sin los valores secretos. Si se han expuesto las claves y sales, renovarlas para invalidar las sesiones existentes.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1210,
+              "y": 580
+            },
+            "size": {
+              "width": 240,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Volumen MySQL (/var/lib/mysql)"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "s3000000-0000-4000-8000-000000000031"
+                },
+                {
+                  "group": "right",
+                  "id": "s3000000-0000-4000-8000-000000000032"
+                },
+                {
+                  "group": "bottom",
+                  "id": "s3000000-0000-4000-8000-000000000033"
+                },
+                {
+                  "group": "left",
+                  "id": "s3000000-0000-4000-8000-000000000034"
+                }
+              ]
+            },
+            "id": "s3000000-0000-4000-8000-000000000003",
+            "data": {
+              "type": "tm.Store",
+              "name": "Volumen MySQL (/var/lib/mysql)",
+              "description": "Volumen Docker lab1-wordpress_db montado en /var/lib/mysql dentro del contenedor db; conserva los datos de MySQL.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "ef042c22-5116-47da-b38c-7e0960130e05",
+                  "title": "MySQL sin espacio para guardar cambios",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Un usuario con permiso para subir archivos puede impedir que se guarden cambios en MySQL porque las subidas pueden llenar el disco si ambos volúmenes lo comparten, lo que provoca errores al guardar los datos.",
+                  "mitigation": "Limitar el tamaño y el almacenamiento de subidas, supervisar el espacio libre y separar o limitar el almacenamiento de los volúmenes si procede.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "cf7a489f-105e-459d-a6db-cb868ac08a40",
+                  "title": "Pérdida de datos al borrar el volumen de MySQL",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "mitigation": "Revisar qué volúmenes se van a borrar antes de limpiar Docker, guardar una copia de MySQL fuera de la VM y probar que se puede restaurar. Además, se podría limitar quién puede borrar volúmenes y dejar el volumen de MySQL fuera de las tareas habituales de limpieza.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "",
+                  "description": "Un operador puede borrar la base de datos en el volumen de MySQL porque una limpieza de Docker que incluya los volúmenes puede eliminar también el almacenamiento persistente, lo que provoca que WordPress pierda sus entradas y cuentas hasta que se restaure una copia."
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lectura/escritura del volumen MySQL (/var/lib/mysql)",
+              "description": "Montaje del volumen lab1-wordpress_db en /var/lib/mysql para conservar las bases de datos de MySQL.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Sistema de archivos / volumen Docker",
+              "threats": [],
+              "trustBoundaryIds": [
+                "b4000000-0000-4000-8000-000000000004"
+              ]
+            },
+            "labels": [
+              "Lectura/escritura del volumen MySQL (/var/lib/mysql)"
+            ],
+            "id": "f5000000-0000-4000-8000-000000000005",
+            "source": {
+              "cell": "p3000000-0000-4000-8000-000000000003",
+              "port": "p3000000-0000-4000-8000-000000000033"
+            },
+            "target": {
+              "cell": "s3000000-0000-4000-8000-000000000003",
+              "port": "s3000000-0000-4000-8000-000000000031"
+            },
+            "vertices": [
+              {
+                "x": 1325,
+                "y": 390
+              },
+              {
+                "x": 1330,
+                "y": 510
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Consultas SQL y resultados (MySQL/TCP db:3306)",
+              "description": "WordPress envía consultas SQL al servicio db y recibe resultados por la red interna de Compose. MySQL no publica el puerto en la VM.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL/TCP 3306",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Consultas SQL y resultados (MySQL/TCP db:3306)"
+            ],
+            "id": "f3000000-0000-4000-8000-000000000003",
+            "source": {
+              "cell": "p1000000-0000-4000-8000-000000000001",
+              "port": "p1000000-0000-4000-8000-000000000012"
+            },
+            "target": {
+              "cell": "p3000000-0000-4000-8000-000000000003",
+              "port": "p3000000-0000-4000-8000-000000000034"
+            },
+            "vertices": [
+              {
+                "x": 1050,
+                "y": 190
+              },
+              {
+                "x": 1130,
+                "y": 190
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Solicitudes y respuestas de navegación pública (HTTP VM:8080 -> contenedor:80)",
+              "description": "Peticiones HTTP de visitantes para consultar páginas y contenido público. El puerto 8080 de la VM se redirige al 80 del contenedor.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "f1a65be2-9686-41cf-ba5b-1c9f16ceaab5",
+                  "title": "Alteración del contenido público durante la navegación",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Un tercero que pueda alterar el tráfico de la red puede cambiar lo que ve el visitante en el flujo de navegación pública porque la web va por HTTP y el navegador no verifica la integridad de la respuesta, lo que provoca que el visitante vea contenido distinto del publicado.",
+                  "mitigation": "Servir el sitio por HTTPS y redirigir las peticiones HTTP a la URL HTTPS.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "b3000000-0000-4000-8000-000000000003",
+                "b4000000-0000-4000-8000-000000000004"
+              ]
+            },
+            "labels": [
+              "Solicitudes y respuestas de navegación pública (HTTP VM:8080 -> contenedor:80)"
+            ],
+            "id": "f1000000-0000-4000-8000-000000000001",
+            "source": {
+              "cell": "a1000000-0000-4000-8000-000000000001",
+              "port": "a1000000-0000-4000-8000-000000000012"
+            },
+            "target": {
+              "cell": "p1000000-0000-4000-8000-000000000001",
+              "port": "p1000000-0000-4000-8000-000000000014"
+            },
+            "vertices": [
+              {
+                "x": 400,
+                "y": 110
+              },
+              {
+                "x": 580,
+                "y": 170
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lectura/escritura del volumen WordPress (/var/www/html)",
+              "description": "Montaje del volumen persistente del host en /var/www/html: archivos de WordPress, configuración, plugins, temas y uploads.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Sistema de archivos / volumen Docker",
+              "threats": [],
+              "trustBoundaryIds": [
+                "b4000000-0000-4000-8000-000000000004"
+              ]
+            },
+            "labels": [
+              "Lectura/escritura del volumen WordPress (/var/www/html)"
+            ],
+            "id": "f4000000-0000-4000-8000-000000000004",
+            "source": {
+              "cell": "p1000000-0000-4000-8000-000000000001",
+              "port": "p1000000-0000-4000-8000-000000000013"
+            },
+            "target": {
+              "cell": "s2000000-0000-4000-8000-000000000002",
+              "port": "s2000000-0000-4000-8000-000000000021"
+            },
+            "vertices": [
+              {
+                "x": 865,
+                "y": 500
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Solicitudes y respuestas de login y administración (/wp-admin, HTTP 8080 -> 80)",
+              "description": "Credenciales, cookies de sesión y operaciones del panel administrativo transmitidas por HTTP sin TLS.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [],
+              "trustBoundaryIds": [
+                "b3000000-0000-4000-8000-000000000003",
+                "b4000000-0000-4000-8000-000000000004"
+              ]
+            },
+            "labels": [
+              "Solicitudes y respuestas de login y administración (/wp-admin, HTTP 8080 -> 80)"
+            ],
+            "id": "f2000000-0000-4000-8000-000000000002",
+            "source": {
+              "cell": "a2000000-0000-4000-8000-000000000002",
+              "port": "a2000000-0000-4000-8000-000000000022"
+            },
+            "target": {
+              "cell": "p1000000-0000-4000-8000-000000000001",
+              "port": "p1000000-0000-4000-8000-000000000014"
+            },
+            "vertices": [
+              {
+                "x": 400,
+                "y": 420
+              },
+              {
+                "x": 560,
+                "y": 370
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Irene",
+    "threatTop": 11
+  }
+}
